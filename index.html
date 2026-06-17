@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC STALIN — Тур</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0b0b;
+            background-image: url('back.png');
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .site-wrapper {
+            max-width: 1920px;
+            width: 100%;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .cover {
+            position: relative;
+            width: 100%;
+            height: 1080px;
+            background-image: url('Oblo.png');
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 38px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 90px;
+            font-size: 35px;
+            font-weight: 400;
+            color: #8D3434;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+        .nav-menu span {
+            cursor: default;
+        }
+
+        .magic-block {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: #8D3434;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .magic-title {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            color: #8D3434;
+        }
+
+        .magic-description {
+            font-size: 20px;
+            line-height: 1.6;
+            max-width: 1500px;
+            width: 100%;
+            padding: 0 20px;
+            font-weight: 400;
+            color: #8D3434;
+        }
+
+        .tour-dates-wrapper {
+            width: 100%;
+            margin-top: 205px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tour-title {
+            font-size: 50px;
+            font-weight: 700;
+            color: #8D3434;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .tour-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 12000px;
+            padding: 0 10px;
+        }
+
+        .tour-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 40px 50px;
+            min-height: 70px;
+            gap: 150px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tour-col {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            color: #8D3434;
+            flex: 0 0 auto;
+        }
+        .tour-col img {
+            width: 23px;
+            height: 23px;
+            object-fit: contain;
+            display: block;
+        }
+        .tour-col.date-col {
+            min-width: 160px;
+            flex: 0 0 auto;
+        }
+        .tour-col.time-col {
+            min-width: 80px;
+        }
+        .tour-col.address-col {
+            min-width: 140px;
+        }
+
+        .btn-sold {
+            background-color: #FFE2E2;
+            color: #9F0712;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 8px 22px;
+            min-width: 149px;
+            height: 46px;
+            text-align: center;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-buy {
+            background-color: #E2FFE7;
+            color: #079F11;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 8px 22px;
+            min-width: 88px;
+            height: 46px;
+            text-align: center;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-buy:hover {
+            opacity: 0.7;
+        }
+
+        .buy-block {
+            width: 100%;
+            margin-top: 155px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: #8D3434;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding-bottom: 80px;
+        }
+
+        .buy-photo {
+            width: 159px;
+            height: 228px;
+            background-image: url('down.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .buy-title {
+            font-size: 70px;
+            font-weight: 700;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #8D3434;
+        }
+
+        .buy-sub {
+            font-size: 20px;
+            font-weight: 400;
+            margin-top: 0px;
+            opacity: 0.9;
+            color: #8D3434;
+        }
+
+        .buy-button {
+            margin-top: 96px;
+            background-color: #9F0712;
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+            width: 324px;
+            height: 80px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            box-shadow: 0 6px 20px rgba(159, 7, 18, 0.4);
+        }
+        .buy-button:hover {
+            transform: scale(1.02);
+            background-color: #b80a18;
+        }
+    </style>
+</head>
+<body>
+<div class="site-wrapper">
+    <div class="cover">
+        <div class="nav-menu">
+            <span>Описание</span>
+            <span>Даты</span>
+            <span>Купить</span>
+        </div>
+    </div>
+    <div class="magic-block">
+        <div class="magic-title">Ощутите мэджик</div>
+        <div class="magic-description">
+            Присоединяйтесь к нам, чтобы провести незабываемый вечер с волнующими выступлениями, когда MC STALIN выйдет на сцену со своим чарующим голосом и яркой внешностью. Этот эксклюзивный тур объединит классические хиты и совершенно новый материал в интимной обстановке, которую вы не захотите пропустить.
+            <br><br>
+            Имея более 10 миллиардов проданных альбомов по всему миру и многочисленные награды, он продолжает расширять границы и создавать музыку, которая находит отклик у слушателей разных поколений.
+        </div>
+    </div>
+    <div class="tour-dates-wrapper">
+        <div class="tour-title">Даты тура</div>
+        <div class="tour-grid" id="tourGrid">
+        </div>
+    </div>
+    <div class="buy-block">
+        <div class="buy-photo"></div>
+        <div class="buy-title">Покупай билет</div>
+        <div class="buy-sub">это не просьба</div>
+        <button class="buy-button">купить</button>
+    </div>
+</div>
+<script>
+    (function() {
+        const grid = document.getElementById('tourGrid');
+        if (!grid) return;
+        const startDate = new Date(1945, 2, 29);
+        const address = 'Тот свет';
+        const times = ['8:00', '9:00', '10:00', '11:00', '12:00', '13:00'];
+        const statuses = ['sold', 'buy', 'sold', 'sold', 'sold', 'sold'];
+        let html = '';
+        for (let i = 0; i < 6; i++) {
+            const currentDate = new Date(startDate);
+            currentDate.setDate(startDate.getDate() + i);
+            const monthNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+            const month = monthNames[currentDate.getMonth()];
+            const day = currentDate.getDate();
+            const year = currentDate.getFullYear();
+            const dateStr = `${month} ${day}, ${year}`;
+            const time = times[i % times.length];
+            let buttonHtml = '';
+            if (statuses[i] === 'sold') {
+                buttonHtml = `<span class="btn-sold">Распродано</span>`;
+            } else {
+                buttonHtml = `<span class="btn-buy">купить</span>`;
+            }
+            html += `
+                <div class="tour-item">
+                    <div class="tour-col date-col">
+                        <img src="days.png" alt="date">
+                        <span>${dateStr}</span>
+                    </div>
+                    <div class="tour-col time-col">
+                        <img src="tik.png" alt="time">
+                        <span>${time}</span>
+                    </div>
+                    <div class="tour-col address-col">
+                        <img src="here.png" alt="address">
+                        <span>${address}</span>
+                    </div>
+                    <div class="tour-col" style="margin-left: auto; flex: 0 0 auto;">
+                        ${buttonHtml}
+                    </div>
+                </div>
+            `;
+        }
+        grid.innerHTML = html;
+    })();
+</script>
+</body>
+</html>
